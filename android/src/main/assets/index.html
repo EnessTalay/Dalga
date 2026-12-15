@@ -1,0 +1,117 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05253b"><title>DALGA • Sonsuz Slalom</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:radial-gradient(ellipse,#164757,#031321);color:white;display:grid;place-items:center;height:100dvh;font:600 15px system-ui}
+main{position:relative;width:min(100vw,62dvh);height:100%;overflow:hidden;background:#037692;box-shadow:0 0 80px #001524;touch-action:none}
+canvas,section{position:absolute;inset:0;width:100%;height:100%}section{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:15dvh 6% max(5dvh,env(safe-area-inset-bottom));background:linear-gradient(#031c37c9,transparent 46%,transparent 54%,#041e36ef);text-align:center}
+h1{font:italic 1000 min(19vw,11dvh)/1 Arial;letter-spacing:-.08em;margin:8px 0;text-shadow:0 5px #075474}small{font-weight:850;color:#ffdc70;letter-spacing:.24em;font-size:12px}
+button{cursor:pointer;font:inherit;border:none;background:#03263ec9;color:white;border-radius:30px;min-width:44px;height:44px}
+#play{background:#ffda58;color:#08293a;width:100%;height:clamp(44px,7dvh,62px);font-weight:900;font-size:18px;box-shadow:0 4px #d48a28}button:active{transform:scale(.96)}
+footer{width:100%;max-width:360px}nav,header{display:flex;justify-content:space-between;align-items:center}strong{font-size:21px}p{font-size:14px;line-height:1.5;margin:1.7dvh 0}header{position:absolute;top:max(14px,env(safe-area-inset-top));left:4%;right:4%;pointer-events:none}header button{pointer-events:auto;padding:0 14px}#score{text-align:center;text-shadow:0 2px 4px #003}#home{margin-top:12px;padding:0 24px}[hidden]{display:none!important}
+</style>
+<style>
+body{height:100vh;height:100dvh}button{font-size:14px}#garage{margin-top:12px;height:36px;background:#003149c9;border:1px solid #ffffff45;padding:0 18px}#tag{letter-spacing:.18em}
+#best{font-size:14px}#score{font-weight:800;font-size:14px;background:#03263ec9;padding:10px 13px;border-radius:23px}#bar{pointer-events:none;position:absolute;top:74px;height:4px;background:#002f5077;left:6%;width:88%;border-radius:5px;overflow:hidden}#bar i{display:block;background:#ffda58;height:100%}
+nav{border-radius:22px;padding:10px;background:linear-gradient(130deg,#052743ea,#053751bd);border:1px solid #ffffff38}
+#stars{display:block;font-size:19px;color:#ffd860;letter-spacing:5px}strong{font-size:18px}section{padding-top:11vh;padding-bottom:4vh}p{margin:1.2vh 0}
+@media(max-height:640px){section{padding-top:10vh;padding-bottom:2vh}h1{font-size:8vh}p{font-size:12px}nav{padding:3px}#garage{margin-top:4px}}
+</style>
+<style>
+#status{position:absolute;pointer-events:none;top:84px;left:50%;transform:translateX(-50%);white-space:pre;background:#042743cc;padding:5px 14px;border-radius:18px;font-size:12px;color:#ffdc70}
+#score{white-space:pre;font-size:clamp(10px,3vw,14px);padding:9px 6px}
+header{gap:3px}#sound{padding:0 9px}h1{font-size:min(17vw,10vh)}
+
+#wallet{position:absolute;right:4%;top:14px;padding:0 15px;color:#ffdf70}
+#port{position:absolute;inset:0;z-index:4;overflow:auto;padding:7vh 5%;background:linear-gradient(#051a30,#064964)}
+#port h2{margin:0;font-size:32px}#balance{color:#ffdb63;margin:8px 0 20px}
+#cards button{display:flex;align-items:center;text-align:left;gap:10px;background:#ffffff12;border:1px solid #ffffff38;border-radius:18px;margin:10px 0;height:clamp(72px,13vh,108px);padding:8px 12px;width:100%;font-size:16px}
+#cards canvas{position:static;width:43px;height:70px}#cards small{display:block;letter-spacing:0;color:#c6e3ef;font-size:11px;font-weight:500;margin-top:4px}
+#cards b{margin-left:auto;white-space:nowrap;font-size:13px;color:#ffdf70}
+#cards button:disabled b{color:#c1d4dc}
+#close{background:#ffda58;color:#062342;width:100%;margin-top:12px}
+#status{font-size:11px;color:#ffe092}
+#ranking{width:100%;margin-top:9px;border:1px solid #ffffff66;height:39px}nav{justify-content:center;padding:5px 6px}#stars{font-size:13px;letter-spacing:0}#home{margin-top:5px;height:32px}
+#league{position:absolute;z-index:10;inset:0;background:linear-gradient(#061c33,#06475a);padding:20px;overflow:auto;touch-action:pan-y}
+#league h2{margin:5px 0;font-size:23px}#leagueClose{float:right}
+#league label{display:block;margin:12px 0 4px;font-size:13px;color:#a7dfeb}
+#league div{display:flex;gap:6px}#league input{width:0;flex:1;user-select:text;-webkit-user-select:text;padding:8px;font-size:16px;border:0;border-radius:10px;color:#142e40}
+#league button{padding:0 14px}#league #rows{flex-direction:column;max-height:29vh;overflow:auto;touch-action:pan-y;margin-top:10px}
+#rows button{flex-shrink:0;text-align:left}#rows .chosen{outline:2px solid #ffdb62;outline-offset:-2px}#rows button:disabled,#notice{color:#ffda58}#notice{font-size:13px;min-height:22px;margin:5px 0}
+#rival{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);pointer-events:none;padding:9px 14px;border-radius:25px;background:#042743d9;color:#ffe992;white-space:nowrap;font-size:14px}
+@media(max-height:680px){#ranking{height:32px;margin-top:5px}nav{padding:2px}#stars{font-size:11px}}
+#port{padding:0 5% 28px;touch-action:pan-y}#port *{touch-action:pan-y}
+#port .head{display:flex;align-items:center;justify-content:space-between;background:#06253afc;position:sticky;top:0;padding:12px 0;z-index:1}
+#port h2{font-size:25px}#port #close{width:auto;padding:0 20px;margin:0}
+#docks{position:static;width:100%;height:auto;border-radius:12px;cursor:pointer}
+#profile{font-size:17px}#badges{display:flex;gap:7px;flex-wrap:wrap;font-size:12px;margin:11px 0}
+#styleRow{display:flex;justify-content:space-around;gap:6px;margin:14px 0}
+#styleRow label{display:grid;gap:4px;text-align:center;font-size:12px;flex:1}
+#styleRow input{width:100%;height:40px;background:transparent;border:0}#styleRow button{font-size:12px}
+section{background:linear-gradient(#041627aa 0%,#071d3326 30%,transparent 49%,#02233877 61%,#03182ef7 87%);padding:10vh 5% max(3vh,env(safe-area-inset-bottom))}
+#tag{color:#ffdc80;font-size:11px;letter-spacing:.25em}
+h1{font-size:min(18vw,10vh);margin:5px 0;letter-spacing:-.06em}
+#best{font-size:13px;text-shadow:0 1px 5px #001320}
+#garage{font-size:12px;height:34px;border:1px solid #c2f8ff44;margin-top:8px}
+#sound,#wallet,#pause,#score{background:#051e32db;border:1px solid #ffffff33;font-size:12px;backdrop-filter:blur(7px)}
+#wallet{color:#ffdc70;right:5%;top:max(14px,env(safe-area-inset-top))}
+#play{background:linear-gradient(110deg,#ffe687,#ffc337);border-radius:17px;box-shadow:inset 0 1px #fff2a9,0 4px #b1772d;height:clamp(46px,7vh,60px);letter-spacing:.02em}
+#ranking,#home{border-radius:15px;background:#ffffff0d;border:1px solid #a0d7eb55;height:42px}
+nav{display:block;background:#05243ccd;border:1px solid #b0f3fa40;padding:12px 16px;border-radius:18px}
+nav div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+strong{font:700 14px system-ui;letter-spacing:0}
+#stars{font-size:12px;color:#76ead7}footer p{font-size:13px;color:#e5f7ff;margin:1.4vh 0}
+#bar{height:5px;background:#02162f70}#bar i{background:linear-gradient(90deg,#36dbc5,#ffdc70);transition:width .2s}
+#status{font-size:12px;background:#051f38e6;color:#fdf6db}
+#metrics{position:absolute;top:148px;left:5%;font:11px monospace;background:#021a2cce;padding:5px 7px;border-radius:8px;pointer-events:none}
+.option{display:block;padding:9px 0;font-size:14px}.option input{accent-color:#41e0ca}
+#report{font-size:13px;line-height:1.5;color:#a3e9ed}#oldScore{font-size:13px}
+#cards button:enabled{border-color:#4cbbb1}
+#port .head,#league{background-color:#061d32}
+@media(max-height:660px){section{padding:11vh 5% 2vh}nav{padding:6px 10px}#ranking,#home{height:34px}footer p{margin:6px 0;font-size:12px}}
+#launch{position:fixed;inset:0;z-index:50;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 80%,#0b8c96 0%,#074860 42%,#031b33 90%)}
+#launch b{font:italic 1000 min(17vw,88px)/1 Arial;letter-spacing:-.07em}#launch span{margin-top:16px;color:#cbeaf5;font-size:14px}
+#launch i{display:block;margin:18px auto;width:138px;height:4px;border-radius:8px;background:linear-gradient(95deg,#2c8c9e,#ffdb63,#2c8c9e);background-size:200% 100%;animation:glide 1.3s linear infinite}
+@keyframes glide{to{background-position:200% 0}}
+main[inert]{visibility:hidden}
+#dash{position:absolute;top:max(70px,calc(env(safe-area-inset-top) + 56px));left:4%;right:4%;display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:6px;pointer-events:none}
+#status,#direction{position:static;transform:none;text-align:center;display:flex;align-items:center;justify-content:center;background:#041e34e8;border-radius:11px;padding:7px 3px;font-size:clamp(10px,3vw,13px)}
+#direction{color:#ffe586;font-weight:900}#direction[data-ok="1"]{color:#71ffe3}
+#bar{grid-column:1/-1;position:static;width:100%;height:4px}
+#metrics{position:static;grid-column:1/-1;justify-self:start;font-size:10px}
+#score,#wallet,#sound,#pause{backdrop-filter:none}
+#rival{bottom:3%;font-size:clamp(11px,3.2vw,14px);max-width:96%}
+@media(max-height:540px){#dash{top:55px}header,#wallet{top:5px}#rival{bottom:1%;padding:4px}#metrics{display:none}}
+#pilotBox{background:#042236;border:1px solid #317280;border-radius:16px;padding:14px;margin:12px 0}
+#pilotBox h3{margin:0;color:#ffdf82}#pilotBox progress{width:100%;accent-color:#58efd6}
+#pilotBox textarea{user-select:text;-webkit-user-select:text;width:100%;height:152px;background:transparent;color:#d8edf7;border:0;line-height:1.5;font:13px system-ui;resize:none;touch-action:pan-y}
+#pilotBox button{font-size:12px;background:#105574;padding:0 12px;margin:4px 2px}
+#pilotWarn{font-size:12px;color:#ffe19a}
+#modes{display:flex;padding:4px;border-radius:17px;background:#031d34e8;border:1px solid #8bdfed61}
+#modes button{width:50%;height:39px;background:none;border-radius:13px;color:#c0deec;font-size:14px}
+#modes button[aria-pressed=true]{background:#7ee9d6;color:#042c3b;font-weight:900}
+nav{border:0;background:transparent;padding:9px 4px 0;text-shadow:0 1px 5px #000}
+footer p{margin:8px 0 12px;font-size:12px}
+@media(max-height:670px){#modes button{height:33px}footer p{margin:4px 0 7px}}
+</style><div id="launch" role="status"><b>DALGA</b><i></i><span>Deniz hazırlanıyor…</span></div><main inert><canvas></canvas><section><div><small id="tag"></small><h1></h1><div id="best"></div><button id="garage"></button></div><footer><div id="modes" role="group" aria-label="Parkur seçimi"><button id="freeMode">Serbest</button><button id="dailyMode">Günlük</button></div><nav><div><strong></strong><span id="stars"></span></div></nav><p></p><button id="play"></button><button id="ranking">Rekorlar ve arkadaş kodu</button><button id="home">Ana menü</button></footer></section>
+<div id="dash" hidden><div id="status" hidden></div><div id="direction">ORTA</div><div id="bar" hidden><i></i></div><div id="metrics" hidden></div></div><header><button id="sound">Ses açık</button><div id="score"></div><button id="pause" aria-label="Duraklat" hidden>Ⅱ</button></header><button id="wallet"></button>
+<div id="port" hidden><div class="head"><h2>Marinam</h2><button id="close">Menüye dön</button></div><div id="profile"></div><div id="oldScore"></div><div id="badges"></div><div id="career"></div><canvas id="docks"></canvas>
+<div id="styleRow"><label>Boya<button id="paint" aria-label="Sonraki boya"></button></label><label>Desen<button id="decal"></button></label><label>Su izi<button id="wakeColor"></button></label></div>
+<label class="option"><input id="monitor" type="checkbox"> Performans ölçümü · yalnızca cihazda</label><div id="report"></div>
+<div id="pilotBox" hidden><h3 id="pilotTitle"></h3><progress id="pilotProgress" max="900"></progress>
+<p>Yalnızca yarış süresi sayılır. Uzun kare sınırı 50 ms. Ölçümü kapatırsan bu test duraklar. Sonuçlar cihazında kalır.</p>
+<textarea readonly id="pilotText" aria-label="Cihaz testi sonuçları"></textarea>
+<button id="copyTrial">Raporu kopyala</button><button id="restartTrial">Yeni ölçüm</button>
+<div id="resetTrial" hidden>Önceki ölçüm silinsin mi?<br><button id="confirmTrial">Sıfırla</button><button id="cancelTrial">Vazgeç</button></div>
+<div id="pilotWarn" role="status"></div></div><label class="option"><input id="steady" type="checkbox"> Sarsıntı ve parlama efektlerini kapat</label>
+<p>İskeleden tekne seç. Turkuaz oklar ve tüneller nitro verir. Turuncu rampalarla atla. Nitroda her başarılı kapı +100 puan. Seri ve merkez çarpanlarının toplam sınırı ×4.</p>
+<div id="balance"></div><p>Fiyata dokununca oyun altınıyla satın alırsın. Günlük rotada tüm tekneler eşit güçte.</p><div id="cards"></div></div><div id="rival" hidden></div>
+<div id="league" hidden><button id="leagueClose">Kapat</button><h2>Rekor tablosu</h2><small id="summary"></small>
+<label for="nick">Takma adın</label><div><input id="nick" maxlength="14" autocomplete="off"><button id="saveNick">Kaydet</button></div>
+<label for="mycode">Kişisel rekor kodun</label><div><input id="mycode" readonly placeholder="İlk skorundan sonra"><button id="copy">Kopyala</button></div>
+<label for="invite">Arkadaşının rekor kodu</label><div><input id="invite" maxlength="48" placeholder="D7…" autocapitalize="off" spellcheck="false"><button id="addCode">Ekle</button></div>
+<div id="notice" role="status"></div>
+<p>Bu cihazdaki sıralama · Hedef seçmek için bir isme dokun.</p><div id="rows"></div>
+<p>Serbest ve günlük kodlar ayrıdır. Günlük kodlar yalnızca aynı tarihte geçerlidir. Her kaptanın en iyi puanı sayılır. Yeni rekorlar için tekrar kod paylaşın. Tüm teknelerin performansı eşit.</p></div></main>
+<script>
+setTimeout(()=>{const layer=document.getElementById('launch');if(layer&&!layer.hidden){layer.querySelector('span').textContent='Yükleme sürüyor…';const retry=document.createElement('button');retry.textContent='Yeniden dene';retry.onclick=()=>location.reload();layer.append(retry)}},18000)
+</script><script src="boat.js"></script><script src="art.js"></script><script src="helm.js"></script><script src="game.js"></script><script src="three.min.js"></script><script src="hull.js"></script><script src="ride.js"></script><script src="marine.js"></script><script src="extras.js"></script><script src="quality.js"></script><script src="scene.js"></script><script src="routes.js"></script><script src="league.js"></script><script src="marina.js"></script><script src="pilot.js"></script><script src="motion.js"></script><script src="nature.js"></script><script src="career.js"></script><script src="port.js"></script></html>
+

@@ -1,0 +1,25 @@
+name: Dalga
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Dalga:
+    type: application
+    platform: iOS
+    sources:
+      - DalgaApp.swift
+      - Assets.xcassets
+      - path: Game
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tr.dalga.slalom
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "8.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

@@ -1,0 +1,19 @@
+buildscript { repositories { google(); mavenCentral() }; dependencies { classpath 'com.android.tools.build:gradle:8.12.0' } }
+apply plugin: 'com.android.application'
+repositories { google(); mavenCentral() }
+android {
+ namespace 'tr.dalga.slalom'
+ compileSdk 36
+ defaultConfig {
+  applicationId 'tr.dalga.slalom'
+  minSdk 26
+  targetSdk 36
+  versionCode 13
+  versionName '8.0.0'
+ }
+}
+
+
+if (project.hasProperty('ax7')) {
+ android.sourceSets.main.assets.setSrcDirs(['build/ax7'])
+}

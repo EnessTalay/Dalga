@@ -1,0 +1,12 @@
+dist/
+ios/Game/
+ios/Assets.xcassets/
+*.xcodeproj/
+DerivedData/
+node_modules/
+.DS_Store
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+.env*
