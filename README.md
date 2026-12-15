@@ -6,6 +6,8 @@
 
 <img src="preview/Region6.png" width="30%" alt="Norveç fiyortları"> <img src="preview/Region7.png" width="30%" alt="Maldivler"> <img src="preview/Region8.png" width="30%" alt="Venedik">
 
+### [▶ DALGA oyna](https://enesstalay.github.io/Dalga/)
+
 **Android · WebGL · Çevrimdışı PWA · iOS önizlemesi**
 
 </div>
